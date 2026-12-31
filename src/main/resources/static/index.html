@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominosa — DAA Puzzle Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Ambient Background -->
+    <div class="bg-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="floating-dominoes" id="floating-dominoes"></div>
+    </div>
+
+    <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+    <section id="view-home" class="view active">
+        <div class="home-container">
+            <div class="hero-content">
+                <div class="eyebrow-badge">
+                    <span class="pulse-dot"></span>
+                    DAA Interactive Puzzle Studio
+                </div>
+                <h1 class="hero-title">DOMINOSA</h1>
+                <p class="hero-desc">
+                    Master the classic domino tiling logic puzzle. Pair every adjacent number into a complete, unique domino set—or watch <strong>Backtracking</strong> and <strong>Branch &amp; Bound</strong> algorithms build the live <strong>State-Space Tree</strong> in real time.
+                </p>
+
+                <div class="hero-actions">
+                    <button id="btn-home-start" class="btn btn-primary btn-lg shimmer-btn">
+                        <span class="btn-icon">▶</span> Start Game
+                    </button>
+                    <button id="btn-home-guide" class="btn btn-glass btn-lg">
+                        <span class="btn-icon">📖</span> How to Play
+                    </button>
+                    <button id="btn-home-exit" class="btn btn-danger-glass btn-lg">
+                        <span class="btn-icon">⏻</span> Exit
+                    </button>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="highlight-item">
+                        <span class="hl-num">Custom</span>
+                        <span class="hl-label">Up to 25×26 Grid</span>
+                    </div>
+                    <div class="highlight-divider"></div>
+                    <div class="highlight-item">
+                        <span class="hl-num">Live</span>
+                        <span class="hl-label">State-Space Tree</span>
+                    </div>
+                    <div class="highlight-divider"></div>
+                    <div class="highlight-item">
+                        <span class="hl-num">2</span>
+                        <span class="hl-label">DAA Solvers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive-style Puzzle Artwork Preview -->
+            <div class="hero-visual">
+                <div class="showcase-card glass">
+                    <div class="showcase-header">
+                        <span class="dot red"></span>
+                        <span class="dot amber"></span>
+                        <span class="dot green"></span>
+                        <span class="showcase-title">Live Puzzle Preview</span>
+                    </div>
+                    <div class="preview-board">
+                        <div class="p-tile paired-h-l c1">0</div>
+                        <div class="p-tile paired-h-r c1">2</div>
+                        <div class="p-tile paired-v-t c2">1</div>
+                        <div class="p-tile paired-h-l c3">2</div>
+                        <div class="p-tile paired-h-r c3">2</div>
+
+                        <div class="p-tile paired-v-t c4">1</div>
+                        <div class="p-tile paired-h-l c5">0</div>
+                        <div class="p-tile paired-v-b c2">3</div>
+                        <div class="p-tile paired-v-t c6">0</div>
+                        <div class="p-tile paired-v-t c1">3</div>
+
+                        <div class="p-tile paired-v-b c4">1</div>
+                        <div class="p-tile paired-h-r c5">0</div>
+                        <div class="p-tile paired-h-l c2">2</div>
+                        <div class="p-tile paired-v-b c6">1</div>
+                        <div class="p-tile paired-v-b c1">3</div>
+                    </div>
+                    <div class="showcase-footer">
+                        <span class="mini-pill">✓ Unique Set</span>
+                        <span class="mini-pill">🌳 Live State Tree</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 2: HOW TO PLAY GUIDE ==================== -->
+    <section id="view-guide" class="view">
+        <div class="page-wrapper">
+            <div class="top-nav-row">
+                <button class="btn btn-glass" data-nav="home">← Back to Home</button>
+                <span class="page-pill">Game Guide</span>
+            </div>
+
+            <div class="section-heading">
+                <h2>How to Play Dominosa</h2>
+                <p>Learn the rules in 30 seconds and explore the DAA State-Space Tree.</p>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-card glass">
+                    <div class="guide-step">01</div>
+                    <h3>Pair Adjacent Numbers</h3>
+                    <p>Click any number on the board, then click an adjacent number (up, down, left, or right) to join them into a domino tile.</p>
+                    <div class="mini-demo">
+                        <span class="demo-cell active-c">2</span>
+                        <span class="demo-link">+</span>
+                        <span class="demo-cell active-c">3</span>
+                        <span class="demo-arrow">→</span>
+                        <span class="demo-domino">2 | 3</span>
+                    </div>
+                </div>
+
+                <div class="guide-card glass">
+                    <div class="guide-step">02</div>
+                    <h3>Use Every Domino Once</h3>
+                    <p>Every unique domino pair (from <strong>0|0</strong> up to the maximum number) must appear <strong>exactly once</strong> on the board.</p>
+                    <div class="mini-demo">
+                        <span class="demo-chip ok">0|0 ✓</span>
+                        <span class="demo-chip ok">0|1 ✓</span>
+                        <span class="demo-chip err">1|2 ✕</span>
+                    </div>
+                </div>
+
+                <div class="guide-card glass">
+                    <div class="guide-step">03</div>
+                    <h3>Select &amp; Deselect Easily</h3>
+                    <p>Click a selected number again to <strong>deselect</strong> it. Click any already-paired domino to <strong>unpair</strong> it instantly.</p>
+                    <div class="mini-demo">
+                        <span class="demo-chip">Click again = Deselect</span>
+                    </div>
+                </div>
+
+                <div class="guide-card glass">
+                    <div class="guide-step">04</div>
+                    <h3>Live State-Space Tree</h3>
+                    <p>Every manual move or <strong>Backtracking</strong> / <strong>Branch &amp; Bound</strong> step maps live on the State-Space Tree.</p>
+                    <div class="mini-demo">
+                        <span class="demo-chip ok">Valid</span>
+                        <span class="demo-chip err">Backtrack</span>
+                        <span class="demo-chip algo">Pruned</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-actions">
+                <button id="btn-guide-play" class="btn btn-primary btn-lg shimmer-btn">Configure &amp; Play →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SETUP PAGE ==================== -->
+    <section id="view-setup" class="view">
+        <div class="page-wrapper setup-wrapper">
+            <div class="top-nav-row">
+                <button class="btn btn-glass" data-nav="home">← Back to Home</button>
+                <span class="page-pill">Match Setup</span>
+            </div>
+
+            <div class="section-heading">
+                <h2>Configure Your Puzzle</h2>
+                <p>Choose a preset board dimension or customize your own grid size.</p>
+            </div>
+
+            <div class="setup-panel glass">
+                <!-- Grid Size Selection -->
+                <div class="setup-block">
+                    <label class="setup-label">1. Select Board Size (Rows × Columns)</label>
+                    <div class="option-grid size-grid" id="size-options">
+                        <button class="option-card" data-rows="3">
+                            <span class="opt-title">3 × 4</span>
+                            <span class="opt-sub">6 Dominoes • Max 2</span>
+                        </button>
+                        <button class="option-card selected" data-rows="4">
+                            <span class="opt-title">4 × 5</span>
+                            <span class="opt-sub">10 Dominoes • Max 3</span>
+                        </button>
+                        <button class="option-card" data-rows="5">
+                            <span class="opt-title">5 × 6</span>
+                            <span class="opt-sub">15 Dominoes • Max 4</span>
+                        </button>
+                        <button class="option-card" data-rows="6">
+                            <span class="opt-title">6 × 7</span>
+                            <span class="opt-sub">21 Dominoes • Max 5</span>
+                        </button>
+                        <button class="option-card" data-rows="7">
+                            <span class="opt-title">7 × 8</span>
+                            <span class="opt-sub">28 Dominoes • Max 6</span>
+                        </button>
+                        <button class="option-card" data-rows="8">
+                            <span class="opt-title">8 × 9</span>
+                            <span class="opt-sub">36 Dominoes • Max 7</span>
+                        </button>
+                        <button class="option-card" data-rows="9">
+                            <span class="opt-title">9 × 10</span>
+                            <span class="opt-sub">45 Dominoes • Max 8</span>
+                        </button>
+                        <button class="option-card custom-card" data-rows="custom" id="btn-custom-size">
+                            <span class="opt-title">⚙ Custom</span>
+                            <span class="opt-sub">Choose 2×3 to 25×26</span>
+                        </button>
+                    </div>
+
+                    <!-- Custom Size Drawer -->
+                    <div class="custom-size-panel" id="custom-size-panel" style="display:none;">
+                        <div class="custom-row">
+                            <label for="custom-rows-slider">Custom Grid Rows (N): <strong id="custom-rows-val">5</strong></label>
+                            <span class="custom-preview-badge" id="custom-preview-badge">5 × 6 • 15 Dominoes • Max 4</span>
+                        </div>
+                        <input type="range" id="custom-rows-slider" min="2" max="25" value="5" class="styled-slider">
+                        <div class="slider-ticks">
+                            <span>2×3</span><span>8×9</span><span>14×15</span><span>20×21</span><span>25×26</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="setup-block">
+                    <label class="setup-label">2. Select Difficulty Level</label>
+                    <div class="option-grid diff-grid" id="diff-options">
+                        <button class="option-card diff-easy" data-diff="easy">
+                            <span class="diff-badge easy">Easy</span>
+                            <span class="opt-title">Relaxed</span>
+                            <span class="opt-sub">Highlights valid neighbors • 5 Hints</span>
+                        </button>
+                        <button class="option-card diff-medium selected" data-diff="medium">
+                            <span class="diff-badge medium">Medium</span>
+                            <span class="opt-title">Standard</span>
+                            <span class="opt-sub">Duplicate warnings • 3 Hints</span>
+                        </button>
+                        <button class="option-card diff-hard" data-diff="hard">
+                            <span class="diff-badge hard">Hard</span>
+                            <span class="opt-title">Master</span>
+                            <span class="opt-sub">No board warnings • 1 Hint</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-footer">
+                    <button id="btn-launch-game" class="btn btn-primary btn-lg shimmer-btn">
+                        🚀 Launch Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 4: GAME PAGE ==================== -->
+    <section id="view-game" class="view">
+        <header class="game-navbar glass">
+            <div class="game-nav-left">
+                <button class="btn btn-glass btn-sm" data-nav="setup">← Setup</button>
+                <button class="btn btn-glass btn-sm" data-nav="home">🏠 Home</button>
+                <div class="game-meta">
+                    <span class="meta-badge" id="game-size-badge">4 × 5</span>
+                    <span class="meta-badge" id="game-diff-badge">Medium</span>
+                </div>
+            </div>
+
+            <div class="game-nav-center">
+                <div class="hud-pill">⏱ <strong id="timer">00:00</strong></div>
+                <div class="hud-pill">🔗 Pairs: <strong id="pair-count">0 / 10</strong></div>
+                <div class="hud-pill" id="status-badge">Playing</div>
+            </div>
+
+            <div class="game-nav-right">
+                <button id="btn-new-puzzle" class="btn btn-primary btn-sm">New Puzzle</button>
+            </div>
+        </header>
+
+        <main class="game-workspace">
+            <!-- LEFT COLUMN: Puzzle Board + DAA Solver Dock Below -->
+            <div class="game-main-col">
+                <!-- Board Area -->
+                <div class="board-panel glass">
+                    <div class="board-toolbar">
+                        <div class="progress-wrap">
+                            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+                        <div class="tool-buttons">
+                            <button id="btn-undo" class="btn btn-glass btn-sm" title="Undo last move">↩ Undo</button>
+                            <button id="btn-hint" class="btn btn-glass btn-sm" title="Reveal one valid domino">💡 Hint (<span id="hint-count">3</span>)</button>
+                            <button id="btn-reset" class="btn btn-glass btn-sm">↺ Reset</button>
+                            <button id="btn-solve" class="btn btn-accent btn-sm">▶ Visualize Solver</button>
+                        </div>
+                    </div>
+
+                    <div class="board-stage">
+                        <div id="dominosa-board" class="board"></div>
+                    </div>
+
+                    <p class="board-tip" id="board-tip">
+                        Click a number to select it, click again to deselect, click an adjacent number to pair, or click a paired domino to unpair.
+                    </p>
+                </div>
+
+                <!-- DAA SOLVER DOCK (Below Puzzle Board) -->
+                <div class="solver-dock glass">
+                    <div class="solver-dock-top">
+                        <div class="solver-title-group">
+                            <h3>DAA Solver Engine</h3>
+                            <span class="algo-pill" id="active-algo-tag">Backtracking</span>
+                        </div>
+
+                        <div class="algo-tabs" id="solver-algo-tabs">
+                            <button class="algo-tab active" data-algo="backtracking">Backtracking</button>
+                            <button class="algo-tab" data-algo="branchbound">Branch &amp; Bound</button>
+                        </div>
+
+                        <div class="speed-control">
+                            <label for="solver-speed">Speed</label>
+                            <input type="range" id="solver-speed" min="1" max="5" value="3" class="styled-slider mini-slider">
+                            <span id="speed-label">Medium</span>
+                        </div>
+                    </div>
+
+                    <p class="algo-desc" id="algo-desc">
+                        DFS search with feasibility checks and rollback on dead ends.
+                    </p>
+
+                    <div class="stats-grid-wide">
+                        <div class="stat-box">
+                            <span class="stat-lbl">Execution Time</span>
+                            <span class="stat-val" id="stat-time">0.000 ms</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">Nodes Explored</span>
+                            <span class="stat-val" id="stat-nodes">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">Backtracks</span>
+                            <span class="stat-val" id="stat-backtracks">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">Pruned Branches</span>
+                            <span class="stat-val" id="stat-pruned">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">Time Complexity</span>
+                            <span class="stat-val" id="stat-complexity">O(2^N)</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-lbl">Space Complexity</span>
+                            <span class="stat-val" id="stat-space">O(N)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR: Domino Tracker + Live State-Space Tree -->
+            <aside class="game-sidebar">
+                <div class="side-card glass">
+                    <div class="card-head">
+                        <h3>Domino Set Tracker</h3>
+                        <span class="dup-badge" id="duplicate-warning" style="display:none;">Duplicate!</span>
+                    </div>
+                    <div id="domino-tracker" class="domino-grid"></div>
+                </div>
+
+                <!-- LIVE STATE-SPACE TREE CARD -->
+                <div class="side-card glass tree-card">
+                    <div class="card-head">
+                        <h3>Live State-Space Tree</h3>
+                        <span class="tree-step-badge" id="tree-step-badge">Idle</span>
+                    </div>
+
+                    <div class="tree-legend">
+                        <span class="lg-item"><i class="lg-dot exploring"></i>Exploring</span>
+                        <span class="lg-item"><i class="lg-dot valid"></i>Placed</span>
+                        <span class="lg-item"><i class="lg-dot backtrack"></i>Backtrack</span>
+                        <span class="lg-item"><i class="lg-dot pruned"></i>Pruned</span>
+                    </div>
+
+                    <div class="tree-viewport" id="tree-viewport">
+                        <div class="tree-empty" id="tree-empty">
+                            Select any pair on the board or click <strong>▶ Visualize Solver</strong> to watch the live State-Space Tree map possibilities in real time.
+                        </div>
+                        <svg id="state-tree-svg" class="state-tree-svg"></svg>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="win-modal" class="modal-overlay">
+        <div class="modal-card modal-wide glass">
+            <div class="modal-icon">🏆</div>
+            <h2>Puzzle Solved!</h2>
+            <p class="modal-sub" id="win-summary">Completed 4×5 Medium in 00:42</p>
+
+            <div class="win-compare">
+                <div class="compare-card">
+                    <div class="compare-head">
+                        <span class="compare-title">Backtracking</span>
+                        <span class="compare-tag">O(2^N)</span>
+                    </div>
+                    <div class="compare-row"><span>Execution Time</span><strong id="cmp-bt-time">0.000 ms</strong></div>
+                    <div class="compare-row"><span>Nodes Explored</span><strong id="cmp-bt-nodes">0</strong></div>
+                    <div class="compare-row"><span>Backtracks</span><strong id="cmp-bt-backtracks">0</strong></div>
+                </div>
+
+                <div class="compare-card highlight-bb">
+                    <div class="compare-head">
+                        <span class="compare-title">Branch &amp; Bound</span>
+                        <span class="compare-tag bb">Pruned</span>
+                    </div>
+                    <div class="compare-row"><span>Execution Time</span><strong id="cmp-bb-time">0.000 ms</strong></div>
+                    <div class="compare-row"><span>Nodes Explored</span><strong id="cmp-bb-nodes">0</strong></div>
+                    <div class="compare-row"><span>Backtracks / Pruned</span><strong id="cmp-bb-backtracks">0 / 0</strong></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-win-again" class="btn btn-primary shimmer-btn">Play Again</button>
+                <button id="btn-win-setup" class="btn btn-glass">Change Setup</button>
+                <button id="btn-win-home" class="btn btn-glass">Home</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-modal" class="modal-overlay">
+        <div class="modal-card glass">
+            <div class="modal-icon">👋</div>
+            <h2>Exit Dominosa?</h2>
+            <p class="modal-sub">Thanks for playing Dominosa DAA Studio. You can safely close this browser tab or return to the game.</p>
+            <div class="modal-actions">
+                <button id="btn-exit-stay" class="btn btn-primary">Return to Game</button>
+                <button id="btn-exit-confirm" class="btn btn-danger-glass">Close Tab</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="backtracking.js"></script>
+    <script src="branchbound.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
