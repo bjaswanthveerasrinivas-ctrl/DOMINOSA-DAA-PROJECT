@@ -1,62 +1,102 @@
-// ==================== BACKTRACKING SOLVER (Member 2) ====================
-function runBacktracking(recordTrace = false) {
-    const t0 = performance.now();
-    let nodes = 0, backtracks = 0, timedOut = false;
-    const MAX_NODES = 150000;
-    const MAX_TIME_MS = 120; // Never block UI longer than 120ms
-    const MAX_TRACE = 260;
+function runBacktracking(recordTrace = false, options = {}) {
+    const started = performance.now();
+    const nodeLimit = options.nodeLimit ?? 180000;
+    const timeLimit = options.timeLimitMs ?? 350;
+    const used = Array.from({ length: rows }, () =>
+Array(cols).fill(false));
+    const usedTypes = new Set(), result = [], trace = [];
+    let nodes = 0, backtracks = 0, pruned = 0, deadEnds = 0, nextId = 1,
+timedOut = false;
 
-    const usedCell = Array.from({ length: rows }, () => Array(cols).fill(false));
-    const usedDomino = new Set();
-    const result = [];
-    const trace = [];
-    let nextNodeId = 1;
-
-    function solve(idx, parentId, depth) {
-        if (nodes >= MAX_NODES || (nodes % 256 === 0 && performance.now() - t0 > MAX_TIME_MS)) {
+    function visit(parentId, depth) {
+        if (++nodes > nodeLimit || performance.now() - started > timeLimit)
+{
             timedOut = true;
             return false;
         }
-        nodes++;
-
-        while (idx < rows * cols && usedCell[Math.floor(idx / cols)][idx % cols]) idx++;
+        let idx = 0;
+        while (idx < rows * cols && used[Math.floor(idx / cols)][idx %
+cols]) idx++;
         if (idx === rows * cols) return true;
 
-        const r = Math.floor(idx / cols), c = idx % cols;
-        for (const [dr, dc] of [[0, 1], [1, 0]]) {
-            const nr = r + dr, nc = c + dc;
-            if (nr < rows && nc < cols && !usedCell[nr][nc]) {
-                const a = grid[r][c], b = grid[nr][nc];
-                const key = pairKey(a, b);
-                if (!usedDomino.has(key)) {
-                    const pair = { r1: r, c1: c, r2: nr, c2: nc, color: PALETTE[result.length % PALETTE.length] };
-                    const nodeId = nextNodeId++;
+       const r = Math.floor(idx / cols), c = idx % cols;
+       let legalBranches = 0;
 
-                    usedCell[r][c] = usedCell[nr][nc] = true;
-                    usedDomino.add(key);
-                    result.push(pair);
-
-                    if (recordTrace && trace.length < MAX_TRACE) {
-                        trace.push({ id: nodeId, parentId, depth, type: "try", label: `${a}|${b}`, pair });
-                    }
-
-                    if (solve(idx + 1, nodeId, depth + 1)) return true;
-                    if (timedOut) return false;
-
-                    result.pop();
-                    usedDomino.delete(key);
-                    usedCell[r][c] = usedCell[nr][nc] = false;
-                    backtracks++;
-
-                    if (recordTrace && trace.length < MAX_TRACE) {
-                        trace.push({ id: nodeId, parentId, depth, type: "backtrack", label: `${a}|${b}` });
-                    }
+       for (const [nr, nc] of [[r, c + 1], [r + 1, c]]) {
+           if (nr >= rows || nc >= cols || used[nr][nc]) continue;
+           const key = pairKey(grid[r][c], grid[nr][nc]);
+           if (usedTypes.has(key)) {
+               pruned++;
+               if (recordTrace && trace.length < 900) {
+                   trace.push({
+                       id: nextId++, parentId, depth, type: 'prune',
+                       label: 'DUP',
+                        reason: `Pruned: domino type ${key} is already
+used.`
+                    });
                 }
+                continue;
+            }
+            legalBranches++;
+            const id = nextId++;
+            const pair = { r1: r, c1: c, r2: nr, c2: nc, color:
+PALETTE[result.length % PALETTE.length] };
+            used[r][c] = used[nr][nc] = true;
+            usedTypes.add(key);
+            result.push(pair);
+
+            if (recordTrace && trace.length < 900) {
+                 trace.push({
+                     id, parentId, depth, type: 'try',
+                     label: key,
+                     reason: `Placed domino ${key} at (${r},${c})–
+(${nr},${nc}).`,
+                     pair
+                 });
+            }
+
+            if (visit(id, depth + 1)) return true;
+            if (timedOut) return false;
+
+            result.pop();
+            usedTypes.delete(key);
+            used[r][c] = used[nr][nc] = false;
+            backtracks++;
+
+            if (recordTrace && trace.length < 900) {
+                trace.push({
+                    id, parentId, depth, type: 'backtrack',
+                    label: key,
+                    reason: `Backtracked: removed domino ${key} from
+(${r},${c})–(${nr},${nc}).`
+                });
+            }
+        }
+
+        if (legalBranches === 0) {
+            deadEnds++;
+            if (recordTrace && trace.length < 900) {
+                trace.push({
+                    id: nextId++, parentId, depth, type: 'prune',
+                    label: 'DEAD',
+                    reason: `Dead end: cell (${r},${c}) has no legal
+adjacent placement.`
+                });
             }
         }
         return false;
     }
 
-    solve(0, 0, 1);
-    return { result, timeMs: performance.now() - t0, nodes, backtracks, pruned: 0, trace, timedOut };
+    const solved = visit(0, 1);
+    return {
+         result: solved ? result.slice() : [],
+         timeMs: performance.now() - started,
+         nodes, backtracks, pruned, deadEnds, trace, timedOut, solved
+    };
+}
+
+// Optimisation Backtracking: finds the minimum-vertical-domino solution
+// using the same MRV branching order, without bound pruning.
+function runBacktrackingOptimization(recordTrace = false, options = {}) {
+    return dominosaOptimise('backtracking', recordTrace, options);
 }
