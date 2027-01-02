@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dominosa — DAA Puzzle Studio</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
 </head>
 <body>
     <!-- Animated Ambient Background -->
@@ -21,22 +21,28 @@
         <div class="home-container">
             <div class="hero-content">
                 <div class="eyebrow-badge">
-                    <span class="pulse-dot"></span>
-                    DAA Interactive Puzzle Studio
+                     <span class="pulse-dot"></span>
+                     DAA Interactive Puzzle Studio
                 </div>
                 <h1 class="hero-title">DOMINOSA</h1>
                 <p class="hero-desc">
-                    Master the classic domino tiling logic puzzle. Pair every adjacent number into a complete, unique domino set—or watch <strong>Backtracking</strong> and <strong>Branch &amp; Bound</strong> algorithms build the live <strong>State-Space Tree</strong> in real time.
+                     Master the classic domino tiling logic puzzle. Pair every adjacent number into a complete, unique domino set—or compare
+<strong>Brute Force</strong>, <strong>Backtracking</strong> and
+<strong>Branch &amp; Bound</strong> algorithms through the live
+<strong>State-Space Tree</strong> in real time.
                 </p>
 
-                <div class="hero-actions">
-                    <button id="btn-home-start" class="btn btn-primary btn-lg shimmer-btn">
-                        <span class="btn-icon">▶</span> Start Game
-                    </button>
-                    <button id="btn-home-guide" class="btn btn-glass btn-lg">
-                        <span class="btn-icon">📖</span> How to Play
-                    </button>
-                    <button id="btn-home-exit" class="btn btn-danger-glass btn-lg">
+                   <div class="hero-actions">
+                       <button id="btn-home-start" class="btn btn-primary btn-lg shimmer-btn">
+                          <span class="btn-icon">▶ </span> Start Game
+                      </button>
+                      <button id="btn-home-guide" class="btn btn-glass btn-lg">
+                          <span class="btn-icon">?</span> How to Play
+                      </button>
+                   <button id="btn-home-analysis" class="btn btn-glass btn-lg">
+                       <span class="btn-icon">∑</span> DAA Analysis
+                   </button>
+                   <button id="btn-home-exit" class="btn btn-danger-glass btn-lg">
                         <span class="btn-icon">⏻</span> Exit
                     </button>
                 </div>
@@ -53,7 +59,7 @@
                     </div>
                     <div class="highlight-divider"></div>
                     <div class="highlight-item">
-                        <span class="hl-num">2</span>
+                        <span class="hl-num">3</span>
                         <span class="hl-label">DAA Solvers</span>
                     </div>
                 </div>
@@ -81,20 +87,20 @@
                         <div class="p-tile paired-v-t c6">0</div>
                         <div class="p-tile paired-v-t c1">3</div>
 
-                        <div class="p-tile paired-v-b c4">1</div>
-                        <div class="p-tile paired-h-r c5">0</div>
-                        <div class="p-tile paired-h-l c2">2</div>
-                        <div class="p-tile paired-v-b c6">1</div>
-                        <div class="p-tile paired-v-b c1">3</div>
-                    </div>
-                    <div class="showcase-footer">
-                        <span class="mini-pill">✓ Unique Set</span>
-                        <span class="mini-pill">🌳 Live State Tree</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                       <div class="p-tile paired-v-b c4">1</div>
+                       <div class="p-tile paired-h-r c5">0</div>
+                       <div class="p-tile paired-h-l c2">2</div>
+                       <div class="p-tile paired-v-b c6">1</div>
+                       <div class="p-tile paired-v-b c1">3</div>
+                   </div>
+                   <div class="showcase-footer">
+                       <span class="mini-pill">✓ Unique Set</span>
+                       <span class="mini-pill">↳ Live State Tree</span>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
 
     <!-- ==================== VIEW 2: HOW TO PLAY GUIDE ==================== -->
     <section id="view-guide" class="view">
@@ -137,7 +143,9 @@
                 <div class="guide-card glass">
                     <div class="guide-step">03</div>
                     <h3>Select &amp; Deselect Easily</h3>
-                    <p>Click a selected number again to <strong>deselect</strong> it. Click any already-paired domino to <strong>unpair</strong> it instantly.</p>
+                    <p>Click a selected number again to
+<strong>deselect</strong> it. Click any already-paired domino to
+<strong>unpair</strong> it instantly.</p>
                     <div class="mini-demo">
                         <span class="demo-chip">Click again = Deselect</span>
                     </div>
@@ -146,7 +154,8 @@
                 <div class="guide-card glass">
                     <div class="guide-step">04</div>
                     <h3>Live State-Space Tree</h3>
-                    <p>Every manual move or <strong>Backtracking</strong> / <strong>Branch &amp; Bound</strong> step maps live on the State-Space Tree.</p>
+                    <p>Every manual move or <strong>Brute Force</strong> /
+<strong>Backtracking</strong> / <strong>Branch &amp; Bound</strong> step maps live on the State-Space Tree.</p>
                     <div class="mini-demo">
                         <span class="demo-chip ok">Valid</span>
                         <span class="demo-chip err">Backtrack</span>
@@ -175,17 +184,17 @@
             </div>
 
             <div class="setup-panel glass">
-                <!-- Grid Size Selection -->
-                <div class="setup-block">
-                    <label class="setup-label">1. Select Board Size (Rows × Columns)</label>
-                    <div class="option-grid size-grid" id="size-options">
-                        <button class="option-card" data-rows="3">
-                            <span class="opt-title">3 × 4</span>
-                            <span class="opt-sub">6 Dominoes • Max 2</span>
-                        </button>
-                        <button class="option-card selected" data-rows="4">
-                            <span class="opt-title">4 × 5</span>
-                            <span class="opt-sub">10 Dominoes • Max 3</span>
+                 <!-- Grid Size Selection -->
+                 <div class="setup-block">
+                     <label class="setup-label">1. Select Board Size (Rows × Columns)</label>
+                     <div class="option-grid size-grid" id="size-options">
+                         <button class="option-card" data-rows="3">
+                             <span class="opt-title">3 × 4</span>
+                             <span class="opt-sub">6 Dominoes • Max 2</span>
+                         </button>
+                         <button class="option-card selected" data-rows="4">
+                             <span class="opt-title">4 × 5</span>
+                           <span class="opt-sub">10 Dominoes • Max 3</span>
                         </button>
                         <button class="option-card" data-rows="5">
                             <span class="opt-title">5 × 6</span>
@@ -221,7 +230,8 @@
                         </div>
                         <input type="range" id="custom-rows-slider" min="2" max="25" value="5" class="styled-slider">
                         <div class="slider-ticks">
-                            <span>2×3</span><span>8×9</span><span>14×15</span><span>20×21</span><span>25×26</span>
+
+<span>2×3</span><span>8×9</span><span>14×15</span><span>20×21</span><span>25×26</span>
                         </div>
                     </div>
                 </div>
@@ -229,11 +239,11 @@
                 <!-- Difficulty Selection -->
                 <div class="setup-block">
                     <label class="setup-label">2. Select Difficulty Level</label>
-                    <div class="option-grid diff-grid" id="diff-options">
-                        <button class="option-card diff-easy" data-diff="easy">
-                            <span class="diff-badge easy">Easy</span>
-                            <span class="opt-title">Relaxed</span>
-                            <span class="opt-sub">Highlights valid neighbors • 5 Hints</span>
+                   <div class="option-grid diff-grid" id="diff-options">
+                       <button class="option-card diff-easy" data-diff="easy">
+                           <span class="diff-badge easy">Easy</span>
+                           <span class="opt-title">Relaxed</span>
+                           <span class="opt-sub">Highlights valid neighbors • 5 Hints</span>
                         </button>
                         <button class="option-card diff-medium selected" data-diff="medium">
                             <span class="diff-badge medium">Medium</span>
@@ -250,7 +260,7 @@
 
                 <div class="setup-footer">
                     <button id="btn-launch-game" class="btn btn-primary btn-lg shimmer-btn">
-                        🚀 Launch Game
+                        ▶ Launch Game
                     </button>
                 </div>
             </div>
@@ -259,19 +269,20 @@
 
     <!-- ==================== VIEW 4: GAME PAGE ==================== -->
     <section id="view-game" class="view">
-        <header class="game-navbar glass">
-            <div class="game-nav-left">
-                <button class="btn btn-glass btn-sm" data-nav="setup">← Setup</button>
-                <button class="btn btn-glass btn-sm" data-nav="home">🏠 Home</button>
-                <div class="game-meta">
-                    <span class="meta-badge" id="game-size-badge">4 × 5</span>
-                    <span class="meta-badge" id="game-diff-badge">Medium</span>
-                </div>
-            </div>
+         <header class="game-navbar glass">
+             <div class="game-nav-left">
+                 <button class="btn btn-glass btn-sm" data-nav="setup">← Setup</button>
+                 <button class="btn btn-glass btn-sm" data-nav="home">⌂ Home</button>
+                 <button class="btn btn-glass btn-sm" data-nav="analysis">∑ DAA Analysis</button>
+                 <div class="game-meta">
+                     <span class="meta-badge" id="game-size-badge">4 × 5</span>
+                     <span class="meta-badge" id="game-diff-badge">Medium</span>
+                 </div>
+             </div>
 
             <div class="game-nav-center">
                 <div class="hud-pill">⏱ <strong id="timer">00:00</strong></div>
-                <div class="hud-pill">🔗 Pairs: <strong id="pair-count">0 / 10</strong></div>
+                <div class="hud-pill">◆ Pairs: <strong id="pair-count">0 / 10</strong></div>
                 <div class="hud-pill" id="status-badge">Playing</div>
             </div>
 
@@ -291,7 +302,7 @@
                         </div>
                         <div class="tool-buttons">
                             <button id="btn-undo" class="btn btn-glass btn-sm" title="Undo last move">↩ Undo</button>
-                            <button id="btn-hint" class="btn btn-glass btn-sm" title="Reveal one valid domino">💡 Hint (<span id="hint-count">3</span>)</button>
+                            <button id="btn-hint" class="btn btn-glass btn-sm" title="Reveal one valid domino">✦ Hint (<span id="hint-count">3</span>)</button>
                             <button id="btn-reset" class="btn btn-glass btn-sm">↺ Reset</button>
                             <button id="btn-solve" class="btn btn-accent btn-sm">▶ Visualize Solver</button>
                         </div>
@@ -302,20 +313,21 @@
                     </div>
 
                     <p class="board-tip" id="board-tip">
-                        Click a number to select it, click again to deselect, click an adjacent number to pair, or click a paired domino to unpair.
+                         Click a number to select it, click again to deselect, click an adjacent number to pair, or click a paired domino to unpair.
                     </p>
                 </div>
 
                 <!-- DAA SOLVER DOCK (Below Puzzle Board) -->
                 <div class="solver-dock glass">
                     <div class="solver-dock-top">
-                        <div class="solver-title-group">
-                            <h3>DAA Solver Engine</h3>
-                            <span class="algo-pill" id="active-algo-tag">Backtracking</span>
-                        </div>
+                         <div class="solver-title-group">
+                             <h3>DAA Solver Engine</h3>
+                             <span class="algo-pill" id="active-algo-tag">Backtracking</span>
+                         </div>
 
                         <div class="algo-tabs" id="solver-algo-tabs">
                             <button class="algo-tab active" data-algo="backtracking">Backtracking</button>
+                            <button class="algo-tab" data-algo="bruteforce">Brute Force</button>
                             <button class="algo-tab" data-algo="branchbound">Branch &amp; Bound</button>
                         </div>
 
@@ -326,41 +338,45 @@
                         </div>
                     </div>
 
-                    <p class="algo-desc" id="algo-desc">
-                        DFS search with feasibility checks and rollback on dead ends.
-                    </p>
+                       <p class="algo-desc" id="algo-desc">
+                           DFS search with feasibility checks and rollback on dead ends.
+                       </p>
 
-                    <div class="stats-grid-wide">
-                        <div class="stat-box">
-                            <span class="stat-lbl">Execution Time</span>
-                            <span class="stat-val" id="stat-time">0.000 ms</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-lbl">Nodes Explored</span>
-                            <span class="stat-val" id="stat-nodes">0</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-lbl">Backtracks</span>
-                            <span class="stat-val" id="stat-backtracks">0</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-lbl">Pruned Branches</span>
-                            <span class="stat-val" id="stat-pruned">0</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-lbl">Time Complexity</span>
-                            <span class="stat-val" id="stat-complexity">O(2^N)</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-lbl">Space Complexity</span>
-                            <span class="stat-val" id="stat-space">O(N)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                       <div class="stats-grid-wide">
+                           <div class="stat-box">
+                               <span class="stat-lbl">Execution Time</span>
+                               <span class="stat-val" id="stat-time">0.000 ms</span>
+                              </div>
+                              <div class="stat-box">
+                                  <span class="stat-lbl">Nodes Explored</span>
+                                  <span class="stat-val" id="stat-nodes">0</span>
+                              </div>
+                              <div class="stat-box">
+                                  <span class="stat-lbl">Backtracks</span>
+                                  <span class="stat-val" id="stat-backtracks">0</span>
+                              </div>
+                              <div class="stat-box">
+                                  <span class="stat-lbl">Pruned Branches</span>
+                                  <span class="stat-val" id="stat-pruned">0</span>
+                         </div>
+                         <div class="stat-box">
+                             <span class="stat-lbl">Time Complexity</span>
+                             <span class="stat-val" id="stat-complexity">O(2^D)</span>
+                         </div>
+                         <div class="stat-box">
+                             <span class="stat-lbl">Space Complexity</span>
+                             <span class="stat-val" id="stat-space">O(D)</span>
+                         </div>
+                         <div class="stat-box">
+                             <span class="stat-lbl">Best Vertical Count</span>
+                             <span class="stat-val" id="stat-best">—</span>
+                         </div>
+                     </div>
+                 </div>
+             </div>
 
-            <!-- RIGHT SIDEBAR: Domino Tracker + Live State-Space Tree -->
-            <aside class="game-sidebar">
+             <!-- RIGHT SIDEBAR: Domino Tracker + Live State-Space Tree -->
+             <aside class="game-sidebar">
                 <div class="side-card glass">
                     <div class="card-head">
                         <h3>Domino Set Tracker</h3>
@@ -370,81 +386,238 @@
                 </div>
 
                 <!-- LIVE STATE-SPACE TREE CARD -->
-                <div class="side-card glass tree-card">
+                <dialog id="tree-dialog" aria-label="Live State-Space Tree"></dialog>
+                <div class="side-card glass tree-card" id="live-tree-card">
                     <div class="card-head">
                         <h3>Live State-Space Tree</h3>
+                        <div class="tree-tools">
+                            <div class="tree-zoom">
+                                <button type="button" id="tree-minus" aria-label="Zoom out" title="Zoom out">−</button>
+                                <output id="tree-percent" aria-live="polite">100%</output>
+                                <button type="button" id="tree-plus" aria-label="Zoom in" title="Zoom in">+</button>
+                            </div>
+                            <button type="button" id="tree-toggle" aria-expanded="false" aria-controls="tree-dialog">⛶ Maximize</button>
+                        </div>
                         <span class="tree-step-badge" id="tree-step-badge">Idle</span>
                     </div>
 
-                    <div class="tree-legend">
-                        <span class="lg-item"><i class="lg-dot exploring"></i>Exploring</span>
-                        <span class="lg-item"><i class="lg-dot valid"></i>Placed</span>
-                        <span class="lg-item"><i class="lg-dot backtrack"></i>Backtrack</span>
-                        <span class="lg-item"><i class="lg-dot pruned"></i>Pruned</span>
+                    <div id="trace-controls" hidden>
+                        <div class="trace-buttons">
+                            <button id="trace-pause" class="btn btn-primary btn-sm">Pause</button>
+                            <button id="trace-step" class="btn btn-glass btn-sm">Step →</button>
+                            <button id="trace-skip" class="btn btn-glass btn-sm">Finish</button>
+                        </div>
+                        <div id="trace-message" aria-live="polite"></div>
+                        <div id="trace-count"></div>
+                     </div>
+                     <div class="tree-legend">
+                         <span class="lg-item"><i class="lg-dot exploring"></i>Exploring</span>
+                         <span class="lg-item"><i class="lg-dot valid"></i>Placed</span>
+                         <span class="lg-item"><i class="lg-dot backtrack"></i>Backtrack</span>
+                         <span class="lg-item"><i class="lg-dot pruned"></i>Pruned</span>
                     </div>
 
-                    <div class="tree-viewport" id="tree-viewport">
-                        <div class="tree-empty" id="tree-empty">
-                            Select any pair on the board or click <strong>▶ Visualize Solver</strong> to watch the live State-Space Tree map possibilities in real time.
-                        </div>
-                        <svg id="state-tree-svg" class="state-tree-svg"></svg>
-                    </div>
+                     <div class="tree-viewport" id="tree-viewport">
+                         <div class="tree-empty" id="tree-empty">
+                             Select any pair on the board or click
+<strong>▶ Visualize Solver</strong> to watch the live State-Space Tree map possibilities in real time.
+                         </div>
+                         <svg id="state-tree-svg" class="state-tree-svg"></svg>
+                     </div>
+                     <button id="trace-example" class="btn btn-glass btn-sm">Try a 4 × 5 backtracking example</button>
+                     <div class="tree-node-detail" id="tree-node-detail"><strong>Node inspection</strong><span>Run a solver and select a tree node to inspect its decision.</span></div>
                 </div>
             </aside>
         </main>
+
+        <!-- BENCHMARKING DASHBOARD -->
+        <section class="benchmark-panel glass" id="benchmark-panel">
+            <div class="benchmark-head">
+                <div><h2>Algorithm Performance Lab</h2><p>Run reproducible tests across valid Dominosa board sizes. Results are measured in this browser.</p></div>
+                <button id="btn-run-benchmark" class="btn btn-primary">Run Benchmark Suite</button>
+            </div>
+            <div class="benchmark-note" id="benchmark-status">No benchmark has been run yet. Use the same test inputs to compare algorithms.</div>
+            <div class="benchmark-table-wrap">
+                <table class="benchmark-table"><thead><tr><th>Board</th><th>Brute Force (ms / nodes)</th><th>Backtracking (ms / nodes)</th><th>BT Optimisation (ms / nodes)</th><th>Branch &amp; Bound (ms / nodes)</th><th>Best vertical count</th></tr></thead><tbody id="benchmark-results"><tr><td colspan="6">Run the benchmark suite to populate results.</td></tr></tbody></table>
+            </div>
+            <div class="benchmark-graphs">
+                <div class="benchmark-chart-card"><h3>Execution Time
+(ms)</h3><canvas id="time-chart" width="900" height="300"></canvas></div>
+                <div class="benchmark-chart-card"><h3>Search Nodes Visited</h3><canvas id="nodes-chart" width="900" height="300"></canvas></div>
+            </div>
+            <p class="benchmark-footnote">Note: exponential search can become expensive. The benchmark applies safety limits; any capped run is labelled and must not be treated as a completed measurement.</p>
+        </section>
+    </section>
+
+    <!-- ==================== VIEW 5: DAA ANALYSIS ==================== -->
+    <section id="view-analysis" class="view">
+        <div class="page-wrapper analysis-wrapper">
+            <div class="top-nav-row">
+                <button class="btn btn-glass" data-nav="home">← Back to Home</button>
+                <button class="btn btn-primary btn-sm" data-nav="game">Open Game &amp; Solvers →</button>
+                <span class="page-pill">DAA Analysis Centre</span>
+            </div>
+            <div class="section-heading">
+                <h2>Dominosa — DAA Analysis</h2>
+                <p>Problem formulation, algorithm walkthroughs, state-space reasoning and experimental comparisons.</p>
+            </div>
+            <div class="evidence">
+<section class="example">
+<div class="exampleTop"><div class="exampleBoard"><span class="g1">2</span><span class="g1">3</span><span class="g2">2</span><span class="g2">0</span><span class="g3">0</span><span class="g0">2</span><span class="g0">3</span><span class="g0">3</span><span class="g0">0</span><span class="g3">1</span><span class="g0">0</span><span class="g0">0</span><span class="g0">1</span><span class="g0">1</span><span class="g0">1</span><span class="g0">2</span><span class="g0">3</span><span class="g0">1</span><span class="g0">2</span><span class="g0">3</span></div><div><small>POINTS 4, 5, 10 &amp; 11</small><h2>Why does a branch stop?</h2>
+<p>Follow the same 4 × 5 puzzle through two searches. Coordinates start at (0,0). The colours show the first three placements made by Backtracking. Each demo starts a fresh board.</p></div></div>
+<div class="double">
+<article><h3>Backtracking · no legal move</h3>
+<div class="fork"><b>Root · first cell (0,0)</b><div><span>Right → 2–3<br>Dead end after 3 pairs</span><span>Down → 2–2<br>Valid covering</span></div></div>
+<p>Place 2–3 and 2–0 across the top row. Pair the last 0 downward with 1. The next free cell (1,0) contains 2. Right gives 2–3 and down gives 2–0. Both types are already used. Adding more pairs cannot remove either duplicate.</p>
+<p>At steps 4–6 the solver rejects both moves and marks a dead end. It undoes three placements, then starts vertically with 2–2 at step 11. The first valid covering takes 14 recursive calls and 22 recorded events.</p>
+<pre>Search():
+  if covered: return success
+  u = first free cell
+  for v in [right, down]:
+    skip blocked or repeated pairs
+    place(u,v)
+    if Search(): return success
+    undo(u,v)
+  return failure</pre>
+<button class="btn btn-primary" id="demo-bt">Play Backtracking</button></article>
+<article><h3>Branch and Bound · no better cost</h3>
+<div class="fork"><b>Node 11 · 4 verticals placed</b><div><span>Down → 1–1<br>5 ≥ 4 · prune</span><span>Right → 1–1<br>Finish with cost 4</span></div></div>
+<p>The solver first discards the horizontal opening at node 3 because (1,0) has no legal partner. On the successful path it places 1–1 horizontally from (2,2), adds 1–2 and saves its first complete solution at node 13. The best cost falls from infinity to 4.</p>
+<p>After undoing those two moves, placing 1–1 downward adds a fifth vertical. Node 15 is cut because no completion can lower 5 to beat 4. At node 25 even equality is enough to prune since only one optimum is needed.</p>
+<pre>Visit(v), best initially infinity:
+  if v ≥ best: return
+  if covered: save solution and best = v
+              return
+  u = free cell with fewest choices
+  if u has no partner: return
+  for each legal partner:
+    place, Visit(v + verticalFlag), undo</pre>
+<button class="btn btn-primary" id="demo-bb">Play Branch and Bound</button></article>
+</div>
+<p>These trees show selected branches. The live graph shows the full small example. See Anany Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, 3rd edition, sections 12.1 and 12.2.</p></section>
+<section><small>POINTS 6 &amp; 7 · FIRST VALID COVERING</small><h2>When does early rejection help?</h2>
+<p>Both solvers try right before down. Brute Force checks uniqueness only at a complete tiling. Backtracking checks it on each placement. D = rows × columns / 2. With two choices per level and depth D there are at most 2<sup>D+1</sup> − 1 calls. Scanning the board gives a conservative time bound of <b>O(D × 2<sup>D</sup>)</b> and O(D) auxiliary space without recording.</p>
+<div class="double"><figure><figcaption>Median execution time (ms)</figcaption><svg viewBox="0 0 488 270" role="img" aria-label="Median execution time (ms) by domino count, Brute Force and Backtracking"><g font-size="13" fill="#b8cae3"><path stroke="#32445c" d="M69 215.0H460"/><text x="60" y="219.0" text-anchor="end">0.001</text><path stroke="#32445c" d="M69 184.2H460"/><text x="60" y="188.2" text-anchor="end">0.01</text><path stroke="#32445c" d="M69 153.4H460"/><text x="60" y="157.4" text-anchor="end">0.1</text><path stroke="#32445c" d="M69 122.6H460"/><text x="60" y="126.6" text-anchor="end">1</text><path stroke="#32445c" d="M69 91.8H460"/><text x="60" y="95.8" text-anchor="end">10</text><path stroke="#32445c" d="M69 61.0H460"/><text x="60" y="65.0" text-anchor="end">100</text><text x="80" y="237" text-anchor="middle">6</text><text x="176" y="237" text-anchor="middle">10</text><text x="296" y="237" text-anchor="middle">15</text><text x="440" y="237" text-anchor="middle">21</text><text x="254" y="260" text-anchor="middle">Input size D (dominoes)</text><text x="28" y="25" fill="#ffbf65">●  Brute Force</text><polyline fill="none" stroke="#ffbf65" stroke-width="2.7" points="80,186.02902466400786 176,150.65410643200696 296,108.70231672405548 440,76.34443574540694"/><circle cx="80" cy="186.02902466400786" r="6" fill="#ffbf65"><title>3×4 · Brute Force · 0.008722</title></circle><circle cx="176" cy="150.65410643200696" r="6" fill="#ffbf65"><title>4×5 · Brute Force · 0.122787</title></circle><circle cx="296" cy="108.70231672405548" r="6" fill="#ffbf65"><title>5×6 · Brute Force · 2.826334</title></circle><circle cx="440" cy="76.34443574540694" r="6" fill="#ffbf65"><title>6×7 · Brute Force · 31.754409</title></circle><text x="261" y="25" fill="#63e4d6">◆  Backtracking</text><polyline fill="none" stroke="#63e4d6" stroke-width="2.7" points="80,186.13681146837473 176,172.16083005313484 296,163.66721086411067 440,162.53041689750643"/><path d="M80 181.13681146837473l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>3×4 · Backtracking · 0.008652</title></path><path d="M176 167.16083005313484l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>4×5 · Backtracking · 0.024597</title></path><path d="M296 158.66721086411067l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>5×6 · Backtracking · 0.046414</title></path><path d="M440 157.53041689750643l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>6×7 · Backtracking · 0.050531</title></path></g></svg></figure><figure><figcaption>Recursive calls (nodes)</figcaption><svg viewBox="0 0 488 270" role="img" aria-label="Recursive calls (nodes) by domino count, Brute Force and Backtracking"><g font-size="13" fill="#b8cae3"><path stroke="#32445c" d="M69 215.0H460"/><text x="60" y="219.0" text-anchor="end">1</text><path stroke="#32445c" d="M69 184.2H460"/><text x="60" y="188.2" text-anchor="end">10</text><path stroke="#32445c" d="M69 153.4H460"/><text x="60" y="157.4" text-anchor="end">100</text><path stroke="#32445c" d="M69 122.6H460"/><text x="60" y="126.6" text-anchor="end">1000</text><path stroke="#32445c" d="M69 91.8H460"/><text x="60" y="95.8" text-anchor="end">10000</text><path stroke="#32445c" d="M69 61.0H460"/><text x="60" y="65.0" text-anchor="end">100000</text><text x="80" y="237" text-anchor="middle">6</text><text x="176" y="237" text-anchor="middle">10</text><text x="296" y="237" text-anchor="middle">15</text><text x="440" y="237" text-anchor="middle">21</text><text x="254" y="260" text-anchor="middle">Input size D (dominoes)</text><text x="28" y="25" fill="#ffbf65">●  Brute Force</text><polyline fill="none" stroke="#ffbf65" stroke-width="2.7" points="80,188.97098036756088 176,143.34885548339446 296,100.74664983900871 440,70.22845480959407"/><circle cx="80" cy="188.97098036756088" r="6" fill="#ffbf65"><title>3×4 · Brute Force · 7</title></circle><circle cx="176" cy="143.34885548339446" r="6" fill="#ffbf65"><title>4×5 · Brute Force · 212</title></circle><circle cx="296" cy="100.74664983900871" r="6" fill="#ffbf65"><title>5×6 · Brute Force · 5123</title></circle><circle cx="440" cy="70.22845480959407" r="6" fill="#ffbf65"><title>6×7 · Brute Force · 50162</title></circle><text x="261" y="25" fill="#63e4d6">◆  Backtracking</text><polyline fill="none" stroke="#63e4d6" stroke-width="2.7" points="80,188.97098036756088 176,179.69925650111026 296,160.23294148818377 440,163.21776988883192"/><path d="M80 183.97098036756088l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>3×4 · Backtracking · 7</title></path><path d="M176 174.69925650111026l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>4×5 · Backtracking · 14</title></path><path d="M296 155.23294148818377l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>5×6 · Backtracking · 60</title></path><path d="M440 158.21776988883192l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>6×7 · Backtracking · 48</title></path></g></svg></figure></div><div class="benchmark-table-wrap"><table><thead><tr><th>Board</th><th>D</th><th>Brute Force (ms)</th><th>Nodes</th><th>Backtracking (ms)</th><th>Nodes</th><th>Calls saved</th></tr></thead><tbody><tr><td>3×4</td><td>6</td><td>0.008722</td><td>7</td><td>0.008652</td><td>7</td><td>0.00%</td></tr><tr><td>4×5</td><td>10</td><td>0.122787</td><td>212</td><td>0.024597</td><td>14</td><td>93.40%</td></tr><tr><td>5×6</td><td>15</td><td>2.826334</td><td>5,123</td><td>0.046414</td><td>60</td><td>98.83%</td></tr><tr><td>6×7</td><td>21</td><td>31.754409</td><td>50,162</td><td>0.050531</td><td>48</td><td>99.90%</td></tr></tbody></table></div>
+<p><b>Observation.</b> On 3 × 4, the first path works for both methods. On 6 × 7, early checks cut 50,162 calls to 48 and median time fell from 31.7544 to 0.0505 ms. Backtracking used fewer calls than on 5 × 6, yet took slightly longer. Each call may scan more cells and short timings vary.</p></section>
+<section><small>POINTS 12 &amp; 13 · MINIMUM VERTICAL COUNT</small><h2>What does the bound save?</h2>
+<p>Both solvers select the cell with the fewest legal partners and try horizontal moves first. Only Branch and Bound uses the best cost to prune. Up to four neighbours per level give a loose O(4<sup>D</sup>) node bound. Scanning cells gives <b>O(D × 4<sup>D</sup>)</b> worst-case time and O(D) auxiliary space for either search, excluding traces.</p>
+<div class="double"><figure><figcaption>Median execution time (ms)</figcaption><svg viewBox="0 0 488 270" role="img" aria-label="Median execution time (ms) by domino count, Optimisation BT and Branch and Bound"><g font-size="13" fill="#b8cae3"><path stroke="#32445c" d="M69 215.0H460"/><text x="60" y="219.0" text-anchor="end">0.01</text><path stroke="#32445c" d="M69 163.66666666666666H460"/><text x="60" y="167.66666666666666" text-anchor="end">0.1</text><path stroke="#32445c" d="M69 112.33333333333333H460"/><text x="60" y="116.33333333333333" text-anchor="end">1</text><path stroke="#32445c" d="M69 61.0H460"/><text x="60" y="65.0" text-anchor="end">10</text><text x="80" y="237" text-anchor="middle">6</text><text x="176" y="237" text-anchor="middle">10</text><text x="296" y="237" text-anchor="middle">15</text><text x="440" y="237" text-anchor="middle">21</text><text x="254" y="260" text-anchor="middle">Input size D (dominoes)</text><text x="28" y="25" fill="#ffbf65">●  Optimisation BT</text><polyline fill="none" stroke="#ffbf65" stroke-width="2.7" points="80,181.9618304154621 176,161.8290446318339 296,148.1503466421807 440,111.87503457791138"/><circle cx="80" cy="181.9618304154621" r="6" fill="#ffbf65"><title>3×4 · Optimisation BT · 0.044015</title></circle><circle cx="176" cy="161.8290446318339" r="6" fill="#ffbf65"><title>4×5 · Optimisation BT · 0.108592</title></circle><circle cx="296" cy="148.1503466421807" r="6" fill="#ffbf65"><title>5×6 · Optimisation BT · 0.20057</title></circle><circle cx="440" cy="111.87503457791138" r="6" fill="#ffbf65"><title>6×7 · Optimisation BT · 1.02077</title></circle><text x="261" y="25" fill="#63e4d6">◆  Branch and Bound</text><polyline fill="none" stroke="#63e4d6" stroke-width="2.7" points="80,195.3011631071206 176,167.93294635204748 296,152.4559252545756 440,122.6803988160306"/><path d="M80 190.3011631071206l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>3×4 · Branch and Bound · 0.024196</title></path><path d="M176 162.93294635204748l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>4×5 · Branch and Bound · 0.082583</title></path><path d="M296 147.4559252545756l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>5×6 · Branch and Bound · 0.165345</title></path><path d="M440 117.6803988160306l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>6×7 · Branch and Bound · 0.628686</title></path></g></svg></figure><figure><figcaption>Recursive calls (nodes)</figcaption><svg viewBox="0 0 488 270" role="img" aria-label="Recursive calls (nodes) by domino count, Optimisation BT and Branch and Bound"><g font-size="13" fill="#b8cae3"><path stroke="#32445c" d="M69 215.0H460"/><text x="60" y="219.0" text-anchor="end">10</text><path stroke="#32445c" d="M69 138.0H460"/><text x="60" y="142.0" text-anchor="end">100</text><path stroke="#32445c" d="M69 61.0H460"/><text x="60" y="65.0" text-anchor="end">1000</text><text x="80" y="237" text-anchor="middle">6</text><text x="176" y="237" text-anchor="middle">10</text><text x="296" y="237" text-anchor="middle">15</text><text x="440" y="237" text-anchor="middle">21</text><text x="254" y="260" text-anchor="middle">Input size D (dominoes)</text><text x="28" y="25" fill="#ffbf65">●  Optimisation BT</text><polyline fill="none" stroke="#ffbf65" stroke-width="2.7" points="80,193.53597272663217 176,162.54442472207978 296,156.79763611321818 440,96.97791281757769"/><circle cx="80" cy="193.53597272663217" r="6" fill="#ffbf65"><title>3×4 · Optimisation BT · 19</title></circle><circle cx="176" cy="162.54442472207978" r="6" fill="#ffbf65"><title>4×5 · Optimisation BT · 48</title></circle><circle cx="296" cy="156.79763611321818" r="6" fill="#ffbf65"><title>5×6 · Optimisation BT · 57</title></circle><circle cx="440" cy="96.97791281757769" r="6" fill="#ffbf65"><title>6×7 · Optimisation BT · 341</title></circle><text x="261" y="25" fill="#63e4d6">◆  Branch and Bound</text><polyline fill="none" stroke="#63e4d6" stroke-width="2.7" points="80,211.8127632428167 176,185.72373438820634 296,171.2484672468414 440,135.42637082750485"/><path d="M80 206.8127632428167l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>3×4 · Branch and Bound · 11</title></path><path d="M176 180.72373438820634l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>4×5 · Branch and Bound · 24</title></path><path d="M296 166.2484672468414l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>5×6 · Branch and Bound · 37</title></path><path d="M440 130.42637082750485l5 5 -5 5 -5 -5Z" fill="#63e4d6"><title>6×7 · Branch and Bound · 108</title></path></g></svg></figure></div><div class="benchmark-table-wrap"><table><thead><tr><th>Board</th><th>D</th><th>Optimisation BT (ms)</th><th>Nodes</th><th>Branch and Bound (ms)</th><th>Nodes</th><th>Calls saved</th><th>Min. BT / B&amp;B</th></tr></thead><tbody><tr><td>3×4</td><td>6</td><td>0.044015</td><td>19</td><td>0.024196</td><td>11</td><td>42.11%</td><td>0 / 0</td></tr><tr><td>4×5</td><td>10</td><td>0.108592</td><td>48</td><td>0.082583</td><td>24</td><td>50.00%</td><td>4 / 4</td></tr><tr><td>5×6</td><td>15</td><td>0.200570</td><td>57</td><td>0.165345</td><td>37</td><td>35.09%</td><td>6 / 6</td></tr><tr><td>6×7</td><td>21</td><td>1.020770</td><td>341</td><td>0.628686</td><td>108</td><td>68.33%</td><td>11 / 11</td></tr></tbody></table></div>
+<p><b>Observation.</b> On 4 × 5 the bound halves the calls from 48 to 24. On 6 × 7 both prove 11 vertical pairs, while the bound saves 233 calls and cuts median time from 1.0208 to 0.6287 ms. A good solution found early allows more cuts. When the bound remains low or the first solution comes late, the benefit can shrink.</p></section>
+<section><h3>How to read the measurements</h3><p>All four charts use a logarithmic vertical axis. Each horizontal grid interval is a tenfold change. D increases from 6 to 21. Overlapping points indicate equal or nearly equal values. Calls saved = 100 × (first count − second count) / first count.</p>
+<p>Saved run using Node.js 24.24.0. Each size used one fixed input across all solvers, 8 warm-ups, 21 measured trials and rotating order. Times are medians of solver calls without rendering, fallback or playback. Nodes count recursive calls including the root. All runs completed under 300,000 nodes and 2,200 ms. Each returned covering was checked. These four boards illustrate behaviour and cannot establish average-case performance. Live browser results below may differ.</p></section></div><div class="analysis-grid">
+                <article class="analysis-card glass">
+                    <span class="analysis-kicker">01 · Problem formulation</span><h3>Dominosa as a search problem</h3>
+                    <p><strong>Input:</strong> an R × C grid of values and the required set of unique unordered domino pairs.</p>
+                    <p><strong>Output:</strong> a complete set of placements, each joining two orthogonally adjacent cells, covering every cell exactly once and using every domino type once.</p>
+                    <p><strong>Constraints:</strong> no cell overlap, no repeated unordered pair, and every cell must be covered.</p>
+                    <div class="formula-block">pairKey(a,b) = (min(a,b), max(a,b))</div>
+                </article>
+                <article class="analysis-card glass">
+                    <span class="analysis-kicker">02 · Backtracking</span><h3>Feasibility search</h3>
+                    <p>Build a partial tiling recursively. At each step choose an uncovered cell, try legal adjacent cells, and immediately reject a repeated domino type or a dead end.</p>
+                    <ol><li>Choose the next uncovered cell.</li><li>Generate legal adjacent placements.</li><li>Place a domino and mark its type as used.</li><li>Recurse; undo the placement if the branch fails.</li></ol>
+                    <p><strong>Reference:</strong> Pruning of non-promising nodes follows Levitin, <em>Introduction to the Design and Analysis of Algorithms</em> (Ch. 12).</p>
+                    <div class="formula-block">Worst-case search: exponential in the number of placements; recursion space O(D).</div>
+                </article>
+                <article class="analysis-card glass">
+                    <span class="analysis-kicker">03 · Brute force</span><h3>Exhaustive feasibility search</h3>
+                    <p>Enumerate geometric complete tilings first, then test whether the resulting domino pairs are all unique. It delays the uniqueness check until a candidate tiling is complete.</p>
+                    <div class="formula-block">Compare with Backtracking on identical boards and the same feasibility objective.</div>
+                </article>
+                <article class="analysis-card glass">
+                    <span class="analysis-kicker">04 · Branch and Bound</span><h3>Optimise the arrangement</h3>
+                    <p><strong>Objective:</strong> minimise the number of vertically placed dominoes in a complete valid Dominosa arrangement.</p>
+                    <p><strong>Cost:</strong> C(S) = number of vertical dominoes in solution S.</p>
+                    <p><strong>Lower bound:</strong> LB(P) = vertical dominoes already placed in partial solution P.</p>
+                    <p>Since future placements cannot remove a vertical domino already placed, LB is no greater than the cost of any feasible completion.</p>
+                    <p><strong>Reference:</strong> Lower-bound pruning follows Levitin (Ch. 12.2).</p>
+                    <div class="formula-block">Prune when LB(P) ≥ incumbentCost</div>
+                </article>
+            </div>
+            <section class="walkthrough-panel glass">
+                <div class="benchmark-head"><div><span class="analysis-kicker">05 · Guided explanation</span><h2>Algorithm Step-by-Step Mode</h2><p>Move through the reasoning sequence before demonstrating the live solver.</p></div></div>
+                <div class="walkthrough-controls">
+                    <label for="walkthrough-algorithm">Algorithm</label>
+                    <select id="walkthrough-algorithm"><option value="backtracking">Backtracking</option><option value="bruteforce">Brute Force</option><option value="branchbound">Branch &amp; Bound</option></select>
+                </div>
+                <div class="walkthrough-step"><div class="walkthrough-count" id="walkthrough-count">Step 1 of 5</div><h3 id="walkthrough-title">Choose an uncovered cell</h3><p id="walkthrough-text">The solver begins with an empty partial arrangement and selects a cell that has not yet been covered.</p></div>
+                <div class="walkthrough-actions"><button class="btn btn-glass" id="walkthrough-prev" disabled>← Previous</button><button class="btn btn-primary" id="walkthrough-next">Next step →</button></div>
+            </section>
+            <section class="walkthrough-panel glass">
+                <div class="benchmark-head"><div><span class="analysis-kicker">Live browser run</span><h2>Your measurements</h2><p>Run tests in the Game &amp; Solvers view. Export the measured rows as CSV for your report.</p></div><button class="btn btn-accent" id="btn-export-benchmark" disabled>↓ Export CSV</button></div>
+                <p class="benchmark-note" id="analysis-export-status">The saved results are above. Run the benchmark in the game to export a new measurement.</p>
+                <div class="benchmark-table-wrap"><table class="benchmark-table"><thead><tr><th>Board</th><th>Brute Force</th><th>Backtracking</th><th>BT Optimisation</th><th>Branch &amp; Bound</th><th>Best cost</th></tr></thead><tbody id="analysis-benchmark-results"><tr><td colspan="6">Run the benchmark suite to populate this table.</td></tr></tbody></table></div>
+            </section>
+        </div>
     </section>
 
     <!-- ==================== MODALS ==================== -->
-    <div id="win-modal" class="modal-overlay">
-        <div class="modal-card modal-wide glass">
-            <div class="modal-icon">🏆</div>
-            <h2>Puzzle Solved!</h2>
-            <p class="modal-sub" id="win-summary">Completed 4×5 Medium in 00:42</p>
-
-            <div class="win-compare">
-                <div class="compare-card">
-                    <div class="compare-head">
-                        <span class="compare-title">Backtracking</span>
-                        <span class="compare-tag">O(2^N)</span>
-                    </div>
-                    <div class="compare-row"><span>Execution Time</span><strong id="cmp-bt-time">0.000 ms</strong></div>
-                    <div class="compare-row"><span>Nodes Explored</span><strong id="cmp-bt-nodes">0</strong></div>
-                    <div class="compare-row"><span>Backtracks</span><strong id="cmp-bt-backtracks">0</strong></div>
-                </div>
-
-                <div class="compare-card highlight-bb">
-                    <div class="compare-head">
-                        <span class="compare-title">Branch &amp; Bound</span>
-                        <span class="compare-tag bb">Pruned</span>
-                    </div>
-                    <div class="compare-row"><span>Execution Time</span><strong id="cmp-bb-time">0.000 ms</strong></div>
-                    <div class="compare-row"><span>Nodes Explored</span><strong id="cmp-bb-nodes">0</strong></div>
-                    <div class="compare-row"><span>Backtracks / Pruned</span><strong id="cmp-bb-backtracks">0 / 0</strong></div>
-                </div>
-            </div>
-
-            <div class="modal-actions">
-                <button id="btn-win-again" class="btn btn-primary shimmer-btn">Play Again</button>
-                <button id="btn-win-setup" class="btn btn-glass">Change Setup</button>
-                <button id="btn-win-home" class="btn btn-glass">Home</button>
-            </div>
+    <div id="win-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <section class="modal-card glass">
+        <h2 id="result-title">Solver results</h2>
+        <p id="win-summary" aria-live="polite"></p>
+        <p class="modal-sub" id="result-size"></p>
+        <div class="win-compare">
+          <section class="compare-card ">
+            <div class="goal">First solution</div>
+            <h3>Backtracking</h3>
+            <div class="bound"><span>Worst-case time</span><strong>O(D × 2<sup>D</sup>)</strong></div>
+            <p class="method">Try right or down from the first free cell.</p>
+            <div class="compare-row">Run status<strong id="cmp-first-status"></strong></div>
+            <div class="compare-row">Execution time<strong id="cmp-first-time"></strong></div>
+            <div class="compare-row">Nodes visited<strong id="cmp-first-nodes"></strong></div>
+            <div class="compare-row">Backtracks<strong id="cmp-first-backtracks"></strong></div>
+            <div class="compare-row">Vertical pairs<strong id="cmp-first-cost"></strong></div>
+          </section>
+          <section class="compare-card ">
+            <div class="goal">Optimisation</div>
+            <h3>Backtracking</h3>
+            <div class="bound"><span>Worst-case time</span><strong>O(D × 4<sup>D</sup>)</strong></div>
+            <p class="method">Explore legal alternatives to minimise verticals.</p>
+            <div class="compare-row">Run status<strong id="cmp-bt-status"></strong></div>
+            <div class="compare-row">Execution time<strong id="cmp-bt-time"></strong></div>
+            <div class="compare-row">Nodes visited<strong id="cmp-bt-nodes"></strong></div>
+            <div class="compare-row">Backtracks<strong id="cmp-bt-backtracks"></strong></div>
+            <div class="compare-row">Vertical pairs<strong id="cmp-bt-cost"></strong></div>
+          </section>
+          <section class="compare-card highlight-bb">
+            <div class="goal">Optimisation</div>
+            <h3>Branch &amp; Bound</h3>
+            <div class="bound"><span>Worst-case time</span><strong>O(D × 4<sup>D</sup>)</strong></div>
+            <p class="method">Skip branches that cannot improve the best cost.</p>
+            <div class="compare-row">Run status<strong id="cmp-bb-status"></strong></div>
+            <div class="compare-row">Execution time<strong id="cmp-bb-time"></strong></div>
+            <div class="compare-row">Nodes visited<strong id="cmp-bb-nodes"></strong></div>
+            <div class="compare-row">Backtracks<strong id="cmp-bb-backtracks"></strong></div>
+            <div class="compare-row">Vertical pairs<strong id="cmp-bb-cost"></strong></div>
+          </section>
         </div>
+        <p class="modal-sub">The bounds include the board scan at each step. Both optimisation searches check up to four neighbours. Bound pruning can reduce actual work while leaving the same worst-case upper bound.</p>
+        <p class="modal-sub">Times are separate runs on this board without animation. Compare the two optimisation runs only when both finish. A capped run shows partial measurements and cannot prove a minimum.</p>
+        <div class="modal-actions">
+          <button id="btn-view-board" class="btn btn-primary">View board</button>
+          <button id="btn-win-again" class="btn btn-glass">Play again</button>
+          <button id="btn-win-setup" class="btn btn-glass">Change setup</button>
+          <button id="btn-win-home" class="btn btn-glass">Home</button>
+        </div>
+      </section>
     </div>
-
     <div id="exit-modal" class="modal-overlay">
         <div class="modal-card glass">
-            <div class="modal-icon">👋</div>
+            <div class="modal-icon">?</div>
             <h2>Exit Dominosa?</h2>
             <p class="modal-sub">Thanks for playing Dominosa DAA Studio. You can safely close this browser tab or return to the game.</p>
             <div class="modal-actions">
-                <button id="btn-exit-stay" class="btn btn-primary">Return to Game</button>
-                <button id="btn-exit-confirm" class="btn btn-danger-glass">Close Tab</button>
+                 <button id="btn-exit-stay" class="btn btn-primary">Return to Game</button>
+                 <button id="btn-exit-confirm" class="btn btn-danger-glass">Close Tab</button>
             </div>
         </div>
     </div>
 
     <script src="backtracking.js"></script>
+    <script src="bruteforce.js"></script>
     <script src="branchbound.js"></script>
+    <script src="benchmark.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
