@@ -1,90 +1,136 @@
-// ==================== BRANCH & BOUND SOLVER (Member 3) ====================
-function runBranchAndBound(recordTrace = false) {
-    const t0 = performance.now();
-    let nodes = 0, backtracks = 0, pruned = 0, timedOut = false;
-    const MAX_NODES = 150000;
-    const MAX_TIME_MS = 120; // Never block UI longer than 120ms
-    const MAX_TRACE = 260;
+function runBranchAndBound(recordTrace = false, options = {}) {
+    return dominosaOptimise('branchbound', recordTrace, options);
+}
 
-    const usedCell = Array.from({ length: rows }, () => Array(cols).fill(false));
-    const usedDomino = new Set();
-    const result = [];
-    const trace = [];
-    let nextNodeId = 1;
+function dominosaOptimise(mode, recordTrace = false, options = {}) {
+    const started = performance.now();
+    const nodeLimit = options.nodeLimit ?? 250000;
+    const timeLimit = options.timeLimitMs ?? 700;
+    const used = Array.from({ length: rows }, () =>
+Array(cols).fill(false));
+    const usedTypes = new Set(), current = [], trace = [];
+    let best = null, bestCost = Infinity, nodes = 0, backtracks = 0, pruned
+= 0, infeasible = 0, nextId = 1, timedOut = false;
 
-    function getValidNeighbors(r, c) {
-        const list = [];
-        for (const [dr, dc] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
-            const nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && !usedCell[nr][nc]) {
-                const key = pairKey(grid[r][c], grid[nr][nc]);
-                if (!usedDomino.has(key)) list.push([nr, nc, key]);
-            }
+    function choicesAt(r, c) {
+        const out = [];
+        // Try horizontal neighbours before vertical neighbours in both
+        for (const [nr, nc] of [[r, c + 1], [r, c - 1], [r + 1, c], [r - 1,
+c]]) {
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols ||
+used[nr][nc]) continue;
+            const key = pairKey(grid[r][c], grid[nr][nc]);
+            if (!usedTypes.has(key)) out.push({ nr, nc, key, vertical: nc
+=== c });
         }
-        return list;
+        return out;
     }
 
-    function solve(parentId, depth) {
-        if (nodes >= MAX_NODES || (nodes % 64 === 0 && performance.now() - t0 > MAX_TIME_MS)) {
+    function visit(parentId, depth, verticalCount) {
+        if (++nodes > nodeLimit || performance.now() - started > timeLimit)
+{
             timedOut = true;
-            return false;
+            return;
+       }
+
+        // Valid lower bound: already committed vertical placements.
+        const lowerBound = verticalCount;
+        if (mode === 'branchbound' && lowerBound >= bestCost) {
+            pruned++;
+            if (recordTrace && trace.length < 900) {
+                trace.push({
+                    id: nextId++, parentId, depth, type: 'prune',
+                    label: `LB≥${bestCost}`,
+                    reason: `Bound pruned: LB (${lowerBound}) ≥ best
+incumbent (${bestCost}).`
+                });
+            }
+            return;
         }
-        nodes++;
 
-        let bestCell = null, bestChoices = null;
-
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                if (!usedCell[r][c]) {
-                    const choices = getValidNeighbors(r, c);
-                    if (choices.length === 0) {
-                        pruned++;
-                        if (recordTrace && trace.length < MAX_TRACE) {
-                            trace.push({ id: nextNodeId++, parentId, depth, type: "prune", label: "✕" });
+       // Shared MRV branching order for both optimisation variants.
+       let chosen = null, candidate = null, min = Infinity;
+       for (let r = 0; r < rows; r++) {
+           for (let c = 0; c < cols; c++) {
+               if (!used[r][c]) {
+                   const opts = choicesAt(r, c);
+                   if (opts.length === 0) {
+                           infeasible++;
+                           if (recordTrace && trace.length < 900) {
+                               trace.push({
+                                   id: nextId++, parentId, depth, type:
+'prune',
+                                label: 'DEAD',
+                                reason: `Infeasible dead end: cell
+(${r},${c}) has no legal neighbour.`
+                            });
                         }
-                        return false;
+                        return;
                     }
-                    if (!bestChoices || choices.length < bestChoices.length) {
-                        bestCell = [r, c];
-                        bestChoices = choices;
-                        if (bestChoices.length === 1) break;
+                    if (opts.length < min) {
+                        min = opts.length;
+                        chosen = [r, c];
+                        candidate = opts;
                     }
                 }
             }
-            if (bestChoices && bestChoices.length === 1) break;
         }
 
-        if (!bestCell) return true;
+           if (!chosen) {
+               if (verticalCount < bestCost) {
+                   bestCost = verticalCount;
+                   best = current.map(p => ({ ...p }));
+               }
+               return;
+           }
 
-        const [r, c] = bestCell;
-        for (const [nr, nc, key] of bestChoices) {
-            const a = grid[r][c], b = grid[nr][nc];
-            const pair = { r1: r, c1: c, r2: nr, c2: nc, color: PALETTE[result.length % PALETTE.length] };
-            const nodeId = nextNodeId++;
+        const [r, c] = chosen;
+        for (const opt of candidate) {
+            const { nr, nc, key, vertical } = opt;
+            const id = nextId++;
+            const pair = { r1: r, c1: c, r2: nr, c2: nc, color:
+PALETTE[current.length % PALETTE.length] };
+            used[r][c] = used[nr][nc] = true;
+            usedTypes.add(key);
+            current.push(pair);
 
-            usedCell[r][c] = usedCell[nr][nc] = true;
-            usedDomino.add(key);
-            result.push(pair);
-
-            if (recordTrace && trace.length < MAX_TRACE) {
-                trace.push({ id: nodeId, parentId, depth, type: "try", label: `${a}|${b}`, pair });
+            if (recordTrace && trace.length < 900) {
+                trace.push({
+                    id, parentId, depth, type: 'try',
+                    label: key,
+                    reason: `Placed ${vertical ? 'vertical' : 'horizontal'}
+domino ${key} (vertical count = ${verticalCount + (vertical ? 1 : 0)}).`,
+                    pair
+                });
             }
 
-            if (solve(nodeId, depth + 1)) return true;
-            if (timedOut) return false;
+               visit(id, depth + 1, verticalCount + (vertical ? 1 : 0));
 
-            result.pop();
-            usedDomino.delete(key);
-            usedCell[r][c] = usedCell[nr][nc] = false;
-            backtracks++;
+               current.pop();
+               usedTypes.delete(key);
+               used[r][c] = used[nr][nc] = false;
+               backtracks++;
 
-            if (recordTrace && trace.length < MAX_TRACE) {
-                trace.push({ id: nodeId, parentId, depth, type: "backtrack", label: `${a}|${b}` });
+               if (recordTrace && trace.length < 900) {
+                   trace.push({
+                    id, parentId, depth, type: 'backtrack',
+                    label: key,
+                    reason: `Backtracked after exploring domino ${key}.`
+                });
             }
+            if (timedOut) return;
         }
-        return false;
     }
 
-    solve(0, 1);
-    return { result, timeMs: performance.now() - t0, nodes, backtracks, pruned, trace, timedOut };
+    visit(0, 1, 0);
+    return {
+        result: best || [],
+        bestCost: best ? bestCost : undefined,
+        nodes, backtracks, pruned, infeasible,
+        timeMs: performance.now() - started,
+        trace, timedOut,
+        solved: !!best,
+        optimal: !timedOut && !!best,
+        objective: 'Minimise vertical dominoes'
+    };
 }
